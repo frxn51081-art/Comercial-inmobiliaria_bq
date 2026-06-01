@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atelier | Propiedades Exclusivas</title>
+    <link rel="icon" type="image/svg+xml"
+          href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90' fill='%230a0a0a' font-family='serif' font-weight='bold'%3EA%3C/text%3E%3C/svg%3E">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --negro: #0a0a0a;
+            --negro-suave: #1c1c1c;
+            --gris-oscuro: #2c2c2c;
+            --gris-medio: #6c757d;
+            --gris-claro: #e9ecef;
+            --blanco: #ffffff;
+            --blanco-hueso: #f8f9fa;
+            --sombra-suave: 0 20px 40px rgba(0,0,0,0.06);
+            --transicion: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1.2);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--blanco);
+            color: var(--negro-suave);
+        }
+        h1, h2, h3, .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        .navbar {
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.04);
+            padding: 0.8rem 0;
+            transition: var(--transicion);
+        }
+        .navbar-dark .navbar-nav .nav-link {
+            color: var(--negro-suave);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .navbar-dark .navbar-nav .nav-link:hover {
+            color: var(--gris-medio);
+        }
+        .navbar-toggler {
+            border-color: var(--gris-claro);
+        }
+        .navbar-toggler-icon {
+            filter: invert(0);
+        }
+        .btn-negro {
+            background-color: var(--negro);
+            border: none;
+            color: #fff;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: var(--transicion);
+        }
+        .btn-negro:hover {
+            background-color: var(--gris-oscuro);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+            color: #fff;
+        }
+        .btn-reservar {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .btn-reservar:active {
+            transform: scale(0.96);
+        }
+        .btn-reservar .spinner-border-sm {
+            display: none;
+            margin-right: 6px;
+        }
+        .btn-reservar.cargando .spinner-border-sm {
+            display: inline-block;
+        }
+        .btn-reservar.cargando .texto-boton {
+            display: none;
+        }
+
+        .hero {
+            position: relative;
+            height: 100vh;
+            background: url('https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80')
+                        no-repeat center center/cover;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .hero-content {
+            z-index: 2;
+            padding: 0 1rem;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+        .hero h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            text-shadow: 2px 2px 12px rgba(0,0,0,0.5);
+        }
+        .hero .lead {
+            font-weight: 300;
+            font-size: 1.25rem;
+            text-shadow: 1px 1px 8px rgba(0,0,0,0.5);
+        }
+
+        #catalogo {
+            background-color: var(--blanco);
+        }
+        .card {
+            border: none;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: var(--sombra-suave);
+            transition: var(--transicion);
+            border: 1px solid var(--gris-claro);
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 45px rgba(0,0,0,0.1);
+            border-color: var(--gris-medio);
+        }
+        .card-horizontal .row {
+            --bs-gutter-x: 0;
+        }
+        .card-img-left {
+            height: 100%;
+            min-height: 280px;
+            background: #f8f9fa;
+        }
+        @media (min-width: 768px) {
+            .card-img-left {
+                min-height: 320px;
+            }
+        }
+        .carousel,
+        .carousel-inner,
+        .carousel-item,
+        .carousel-item img {
+            height: 100%;
+        }
+        .carousel-item img {
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.4s ease;
+        }
+        .carousel-item.active img:hover {
+            transform: scale(1.03);
+        }
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--negro);
+        }
+        .precio {
+            color: var(--negro-suave);
+            font-weight: 700;
+        }
+        .feature-icon {
+            color: var(--gris-oscuro);
+            margin-right: 8px;
+            width: 18px;
+        }
+        .badge.bg-negro {
+            background-color: var(--negro);
+            color: #fff;
+        }
+        .badge.bg-outline-negro {
+            background-color: transparent;
+            border: 1px solid var(--negro);
+            color: var(--negro);
+        }
+        .btn-outline-negro {
+            background: transparent;
+            border: 1px solid var(--negro);
+            color: var(--negro);
+            font-weight: 600;
+            transition: var(--transicion);
+        }
+        .btn-outline-negro:hover {
+            background: var(--negro);
+            color: #fff;
+            border-color: var(--negro);
+        }
+
+        .acerca-de {
+            background-color: var(--blanco-hueso);
+            border-top: 1px solid var(--gris-claro);
+            border-bottom: 1px solid var(--gris-claro);
+        }
+        .acerca-de .divider {
+            width: 60px;
+            height: 3px;
+            background-color: var(--negro);
+            margin: 0 auto 2rem auto;
+            opacity: 0.8;
+        }
+        .acerca-de p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 25px;
+            right: 25px;
+            background-color: var(--negro);
+            color: #fff;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 30px;
+            line-height: 60px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            border: 2px solid white;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            color: #fff;
+            background-color: #1a1a1a;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        footer {
+            background-color: var(--negro);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        footer a {
+            color: #ccc;
+            transition: color 0.3s;
+        }
+        footer a:hover {
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-4 text-dark" href="#">ATELIER</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav me-3 align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#catalogo">Catálogo</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#reservaModal">Reservas</a></li>
+                </ul>
+                <button class="btn btn-negro" data-bs-toggle="modal" data-bs-target="#reservaModal">
+                    <i class="bi bi-telephone-fill me-2"></i> Contáctanos
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1 class="display-3 fw-bold mb-4">Encuentra tu espacio <br>excepcional</h1>
+            <p class="lead mb-0">Descubra oportunidades inmobiliarias que se adaptan a su estilo de vida y objetivos. Explore nuestra selección de propiedades y encuentre el lugar ideal para usted.</p>
+        </div>
+    </section>
+
+    <section id="catalogo" class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5 fw-bold reveal display-5" style="color: var(--negro);">
+                <i class="bi bi-star-fill text-dark"></i> Propiedades Disponibles
+            </h2>
+            <div id="propiedadesContainer" class="row g-4"></div>
+        </div>
+    </section>
+
+    <section class="acerca-de py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center reveal">
+                    <div class="divider"></div>
+                    <h2 class="fw-bold mb-4" style="color: var(--negro);">Acerca de Atelier</h2>
+                    <p class="mb-4">Somos una empresa comprometida con ayudar a las personas a encontrar el lugar perfecto para construir su futuro. A través de una atención personalizada y una cuidadosa selección de propiedades, trabajamos para ofrecer soluciones inmobiliarias que se adapten a cada objetivo y estilo de vida.</p>
+                    <p>Nuestra prioridad es generar relaciones de confianza y ofrecer una experiencia sencilla, segura y satisfactoria en cada operación.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="pt-5 pb-3">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold text-white mb-3">ATELIER</h5>
+                    <p>Encuentre la propiedad que se adapta a su estilo de vida</p>
+                    <div class="mt-3">
+                        <a href="#" class="me-3"><i class="bi bi-facebook fs-5"></i></a>
+                        <a href="#" class="me-3"><i class="bi bi-instagram fs-5"></i></a>
+                        <a href="#"><i class="bi bi-pinterest fs-5"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h6 class="text-white fw-bold mb-3">Contacto</h6>
+                    <p class="mb-1"><i class="bi bi-geo-alt-fill me-2"></i> Av. Siempre Viva 742, Buenos Aires</p>
+                    <p class="mb-1"><i class="bi bi-telephone-fill me-2"></i> +591 69835439</p>
+                    <p><i class="bi bi-envelope-fill me-2"></i> info@atelier.com</p>
+                </div>
+                <div class="col-md-4">
+                    <h6 class="text-white fw-bold mb-3">Enlaces rápidos</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#catalogo">Catálogo</a></li>
+                        <li><a href="#" data-bs-toggle="modal" data-bs-target="#reservaModal">Agendar cita</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="border-secondary">
+            <p class="text-center mb-0">&copy; 2026 Atelier Propiedades. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <div class="modal fade" id="reservaModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow-lg">
+                <div class="modal-header bg-dark text-white rounded-top-4">
+                    <h5 class="modal-title"><i class="bi bi-calendar-check me-2"></i>Agendar Cita</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="formReserva" novalidate>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Nombre Completo *</label>
+                                <input type="text" class="form-control" id="nombre" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Correo Electrónico *</label>
+                                <input type="email" class="form-control" id="correo" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Teléfono *</label>
+                                <input type="tel" class="form-control" id="telefono" pattern="[0-9+\- ]{7,15}" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Propiedad de Interés *</label>
+                                <select class="form-select" id="propiedad" required>
+                                    <option value="" selected disabled>Seleccione una propiedad</option>
+                                </select>
+                                <div id="resumenPropiedad" class="mt-2 small text-muted d-none"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Tipo de Solicitud *</label>
+                                <select class="form-select" id="tipo" required>
+                                    <option value="" selected disabled>Seleccione...</option>
+                                    <option value="Venta">Venta</option>
+                                    <option value="Alquiler">Alquiler</option>
+                                    <option value="Cita de Visita">Cita de Visita</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Fecha y Hora Sugerida</label>
+                                <input type="datetime-local" class="form-control" id="fecha_hora">
+                            </div>
+                        </div>
+                        <div id="mensajeForm" class="mt-3 d-none"></div>
+                        <div class="text-end mt-4">
+                            <button type="submit" class="btn btn-negro btn-lg px-4"><i class="bi bi-send-fill me-2"></i> Enviar Solicitud</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a href="https://wa.me/59169835439?text=Hola%2C%20estoy%20interesado(a)%20en%20una%20de%20sus%20propiedades%20y%20me%20gustar%C3%ADa%20coordinar%20una%20visita." 
+       class="whatsapp-float" target="_blank" title="Chatea con nosotros">
+        <i class="bi bi-whatsapp"></i>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (function() {
+            const WHATSAPP_NUMBER = '59169835439';
+            function generarWhatsAppLink(mensaje) {
+                return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(mensaje)}`;
+            }
+
+            const propiedades = [
+                {
+                    id: 1,
+                    titulo: "Palermo Soho Exclusive",
+                    ubicacion: "Palermo, Buenos Aires",
+                    precio: "USD 95,000",
+                    tipo: "Venta",
+                    habitaciones: 2,
+                    baños: 1,
+                    capacidad: 4,
+                    superficie: "65 m²",
+                    amueblado: true,
+                    mascotas: false,
+                    estacionamiento: true,
+                    amenities: ["WiFi", "Aire acondicionado", "Cocina equipada", "Balcón"],
+                    imagenes: [
+                        "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80",
+                        "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80",
+                        "https://images.unsplash.com/photo-1560185007-5f0bb1866cab?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80"
+                    ]
+                },
+                {
+                    id: 2,
+                    titulo: "Belgrano Premium Suite",
+                    ubicacion: "Belgrano, Buenos Aires",
+                    precio: "USD 350/mes",
+                    tipo: "Alquiler",
+                    habitaciones: 1,
+                    baños: 1,
+                    capacidad: 2,
+                    superficie: "25 m²",
+                    amueblado: true,
+                    mascotas: true,
+                    estacionamiento: false,
+                    amenities: ["WiFi", "Calefacción", "Ropa de cama"],
+                    imagenes: [
+                        "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80",
+                        "https://images.unsplash.com/photo-1585412727339-54e4bae3bbf9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80"
+                    ]
+                },
+                {
+                    id: 3,
+                    titulo: "Recoleta Grand Penthouse",
+                    ubicacion: "Recoleta, Buenos Aires",
+                    precio: "USD 120,000",
+                    tipo: "Venta",
+                    habitaciones: 3,
+                    baños: 2,
+                    capacidad: 6,
+                    superficie: "90 m²",
+                    amueblado: false,
+                    mascotas: true,
+                    estacionamiento: true,
+                    amenities: ["WiFi", "Aire acondicionado", "Lavandería", "Terraza", "Parrilla"],
+                    imagenes: [
+                        "https://images.unsplash.com/photo-1560185007-5f0bb1866cab?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80",
+                        "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80",
+                        "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80"
+                    ]
+                },
+                {
+                    id: 4,
+                    titulo: "Almagro Studio Comfort",
+                    ubicacion: "Almagro, Buenos Aires",
+                    precio: "USD 250/mes",
+                    tipo: "Alquiler",
+                    habitaciones: 1,
+                    baños: 1,
+                    capacidad: 1,
+                    superficie: "18 m²",
+                    amueblado: true,
+                    mascotas: false,
+                    estacionamiento: false,
+                    amenities: ["WiFi", "Calefacción", "Uso de cocina compartida"],
+                    imagenes: [
+                        "https://images.unsplash.com/photo-1540518614846-7eded433c457?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80",
+                        "https://images.unsplash.com/photo-1598928506311-c55e853e8a7f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80"
+                    ]
+                }
+            ];
+
+            const contenedor = document.getElementById('propiedadesContainer');
+            const selectPropiedad = document.getElementById('propiedad');
+            const formReserva = document.getElementById('formReserva');
+            const mensajeForm = document.getElementById('mensajeForm');
+            const resumenPropiedad = document.getElementById('resumenPropiedad');
+
+            const generarIdCarousel = (id) => `carouselPropiedad${id}`;
+
+            function renderizarPropiedades(lista) {
+                contenedor.innerHTML = '';
+                if (lista.length === 0) {
+                    contenedor.innerHTML = '<p class="text-center text-muted">No se encontraron propiedades.</p>';
+                    return;
+                }
+                lista.forEach(prop => {
+                    const carouselId = generarIdCarousel(prop.id);
+                    const col = document.createElement('div');
+                    col.className = 'col-12 reveal';
+                    let indicadores = '', items = '';
+                    prop.imagenes.forEach((img, idx) => {
+                        const active = idx === 0 ? 'active' : '';
+                        indicadores += `<button type="button" data-bs-target="#${carouselId}" data-bs-slide-to="${idx}" class="${active}"></button>`;
+                        items += `<div class="carousel-item ${active}"><img src="${img}" alt="${prop.titulo}" loading="lazy"></div>`;
+                    });
+                    const amuebladoBadge = prop.amueblado ? '<span class="badge bg-negro me-1">Amueblado</span>' : '';
+                    const mascotasBadge = prop.mascotas ? '<span class="badge bg-outline-negro me-1">Mascotas</span>' : '';
+                    const estacionamientoBadge = prop.estacionamiento ? '<span class="badge bg-outline-negro">Estac.</span>' : '';
+                    const amenitiesHTML = prop.amenities.map(a => `<span class="badge bg-light text-dark me-1 mb-1">${a}</span>`).join('');
+
+                    col.innerHTML = `
+                        <div class="card card-horizontal">
+                            <div class="row g-0">
+                                <div class="col-md-6">
+                                    <div id="${carouselId}" class="carousel slide carousel-fade h-100" data-bs-ride="false">
+                                        <div class="carousel-indicators">${indicadores}</div>
+                                        <div class="carousel-inner h-100">${items}</div>
+                                        <button class="carousel-control-prev" type="button" data-bs-target="#${carouselId}" data-bs-slide="prev">
+                                            <span class="carousel-control-prev-icon"></span>
+                                        </button>
+                                        <button class="carousel-control-next" type="button" data-bs-target="#${carouselId}" data-bs-slide="next">
+                                            <span class="carousel-control-next-icon"></span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 d-flex align-items-center">
+                                    <div class="card-body d-flex flex-column p-4 p-xl-5">
+                                        <h5 class="card-title mb-2">${prop.titulo}</h5>
+                                        <p class="text-muted small mb-2"><i class="bi bi-geo-alt-fill me-1"></i>${prop.ubicacion}</p>
+                                        <p class="precio fs-4 mb-3">${prop.precio}</p>
+                                        <div class="feature-list mb-3 small">
+                                            <div><i class="bi bi-door-open-fill feature-icon"></i> ${prop.habitaciones} habitación(es)</div>
+                                            <div><i class="bi bi-droplet-fill feature-icon"></i> ${prop.baños} baño(s)</div>
+                                            <div><i class="bi bi-people-fill feature-icon"></i> ${prop.capacidad} persona(s)</div>
+                                            <div><i class="bi bi-arrows-angle-expand feature-icon"></i> ${prop.superficie}</div>
+                                        </div>
+                                        <div class="mb-2">${amuebladoBadge}${mascotasBadge}${estacionamientoBadge}</div>
+                                        <div class="mb-2 small">${amenitiesHTML}</div>
+                                        <button class="btn btn-sm btn-outline-negro mb-3 align-self-start" type="button" data-bs-toggle="collapse" data-bs-target="#detalle${prop.id}">
+                                            <i class="bi bi-info-circle me-1"></i> Más detalles
+                                        </button>
+                                        <div class="collapse small mb-3" id="detalle${prop.id}">
+                                            <p class="mb-1"><strong>Ubicación:</strong> ${prop.ubicacion}</p>
+                                            <p class="mb-1"><strong>Tipo:</strong> ${prop.tipo}</p>
+                                            <p class="mb-1"><strong>Amueblado:</strong> ${prop.amueblado ? 'Sí' : 'No'}</p>
+                                            <p class="mb-1"><strong>Mascotas:</strong> ${prop.mascotas ? 'Sí' : 'No'}</p>
+                                            <p class="mb-1"><strong>Estacionamiento:</strong> ${prop.estacionamiento ? 'Sí' : 'No'}</p>
+                                        </div>
+                                        <button class="btn btn-negro mt-auto w-100 btn-reservar" data-titulo="${prop.titulo}">
+                                            <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                                            <span class="texto-boton"><i class="bi bi-calendar-check me-2"></i> Agendar Cita</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    contenedor.appendChild(col);
+                });
+
+                document.querySelectorAll('.btn-reservar').forEach(btn => {
+                    btn.addEventListener('click', function(e) {
+                        const boton = this;
+                        boton.classList.add('cargando');
+                        setTimeout(() => {
+                            boton.classList.remove('cargando');
+                            selectPropiedad.value = boton.dataset.titulo;
+                            actualizarResumenPropiedad();
+                            new bootstrap.Modal(document.getElementById('reservaModal')).show();
+                        }, 250);
+                    });
+                });
+                observarElementos();
+            }
+
+            function actualizarResumenPropiedad() {
+                const titulo = selectPropiedad.value;
+                const prop = propiedades.find(p => p.titulo === titulo);
+                if (prop) {
+                    resumenPropiedad.classList.remove('d-none');
+                    resumenPropiedad.innerHTML = `<strong>${prop.titulo}</strong><br>${prop.ubicacion} | ${prop.habitaciones} hab. | ${prop.capacidad} pers. | ${prop.superficie}`;
+                } else {
+                    resumenPropiedad.classList.add('d-none');
+                }
+            }
+
+            selectPropiedad.addEventListener('change', actualizarResumenPropiedad);
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+            }, { threshold: 0.1 });
+            function observarElementos() { document.querySelectorAll('.reveal').forEach(el => observer.observe(el)); }
+
+            function poblarSelectPropiedades() {
+                selectPropiedad.innerHTML = '<option value="" selected disabled>Seleccione una propiedad</option>';
+                propiedades.forEach(prop => {
+                    const opt = document.createElement('option');
+                    opt.value = prop.titulo;
+                    opt.textContent = prop.titulo;
+                    selectPropiedad.appendChild(opt);
+                });
+            }
+
+            formReserva.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                if (!formReserva.checkValidity()) { formReserva.classList.add('was-validated'); return; }
+                const datos = {
+                    nombre: document.getElementById('nombre').value.trim(),
+                    correo: document.getElementById('correo').value.trim(),
+                    telefono: document.getElementById('telefono').value.trim(),
+                    propiedad: selectPropiedad.value,
+                    tipo: document.getElementById('tipo').value,
+                    fecha_hora: document.getElementById('fecha_hora').value || 'No especificada'
+                };
+                mensajeForm.className = 'alert alert-info mt-3';
+                mensajeForm.innerHTML = '<i class="bi bi-hourglass-split me-2"></i>Enviando solicitud...';
+                mensajeForm.classList.remove('d-none');
+                const WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzOozeVohMavsJ_U8LqvlD7BS5x2OAZVIIOwzOPkrPAxViG2xIiCfJpLsDWz_I23Mkjdw/exec';
+                try {
+                    await fetch(WEBHOOK_URL, { method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(datos) });
+                    mensajeForm.className = 'alert alert-success mt-3';
+                    mensajeForm.innerHTML = '<i class="bi bi-check-circle-fill me-2"></i>¡Solicitud enviada con éxito! Nos pondremos en contacto pronto.';
+                    formReserva.reset();
+                    formReserva.classList.remove('was-validated');
+                    setTimeout(() => { bootstrap.Modal.getInstance(document.getElementById('reservaModal')).hide(); }, 2000);
+                } catch (err) {
+                    mensajeForm.className = 'alert alert-danger mt-3';
+                    mensajeForm.innerHTML = '<i class="bi bi-exclamation-circle-fill me-2"></i>Hubo un error al enviar. Intenta nuevamente.';
+                }
+            });
+
+            document.addEventListener('DOMContentLoaded', () => {
+                renderizarPropiedades(propiedades);
+                poblarSelectPropiedades();
+                observarElementos();
+            });
+        })();
+    </script>
+</body>
+</html>
